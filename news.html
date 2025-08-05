@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Berita | Crypto Students</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- External Style -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="text-white">
+    <div class="stars"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-black/40 border-b border-white/10 shadow-md">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="text-3xl font-extrabold tracking-wide bg-gradient-to-r from-yellow-400 to-orange-500 text-transparent bg-clip-text drop-shadow-lg">
+          Crypto<span class="text-white"> Students</span>
+        </div>
+        <ul class="flex gap-6 text-sm font-medium">
+          <li><a href="index.html" class="nav-link">Beranda</a></li>
+          <li><a href="course.html" class="nav-link">Kursus</a></li>
+          <li><a href="news.html" class="nav-link">Berita</a></li>
+          <li><a href="service.html" class="nav-link">Layanan</a></li>
+          <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+          <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- News Section -->
+    <section class="pt-32 pb-24 px-6" data-aos="fade-up">
+      <div class="max-w-5xl mx-auto text-center">
+        <h2 class="text-4xl font-bold neon-text mb-10">Berita Terbaru</h2>
+
+        <div class="space-y-12 text-left">
+          <!-- Berita List -->
+          <script>
+            const news = [
+              { title: "Crypto Students Kolaborasi dengan Binance Indonesia", date: "1 Juli 2025", content: "Kami telah resmi menjalin kerja sama strategis untuk program internship Web3 nasional." },
+              { title: "Workshop Web3 di Jakarta Dibuka!", date: "5 Juli 2025", content: "Crypto Students menyelenggarakan workshop eksklusif dengan mentor industri terbaik." },
+              { title: "Sertifikasi NFT Resmi Diluncurkan", date: "10 Juli 2025", content: "Para peserta kini bisa mendapatkan sertifikat berbasis NFT yang dapat diverifikasi di blockchain." },
+              { title: "Kolaborasi Baru dengan SMK Se-Indonesia", date: "15 Juli 2025", content: "Crypto Students membentuk jaringan kemitraan dengan 50+ SMK dalam program Web3 Starter Pack." },
+              { title: "Web3 Career Fest 2025 Sukses Digelar", date: "20 Juli 2025", content: "Lebih dari 2.000 peserta bergabung secara daring & luring di event edukasi terbesar tahun ini." },
+              { title: "Roadshow Ke Kampus Berlanjut", date: "22 Juli 2025", content: "Setelah UI & ITB, Crypto Students kini menyapa mahasiswa UGM dan Unair." },
+              { title: "Crypto Hackathon untuk Pelajar Dibuka", date: "26 Juli 2025", content: "Event perdana hackathon khusus pelajar SMA/SMK resmi dibuka dengan hadiah puluhan juta." },
+              { title: "Komunitas Alumni Resmi Dibentuk", date: "29 Juli 2025", content: "Wadah kolaboratif antar alumni Crypto Students telah terbentuk untuk sinergi nasional." }
+            ];
+
+            window.addEventListener("DOMContentLoaded", () => {
+              const container = document.querySelector(".space-y-12");
+              news.forEach((n) => {
+                const article = document.createElement("article");
+                article.className = "bg-white/10 p-6 rounded-xl shadow-lg backdrop-blur-md hover:scale-[1.02] transition";
+                article.innerHTML = `
+                  <h3 class="text-2xl font-semibold mb-1 text-white">${n.title}</h3>
+                  <p class="text-sm text-blue-100 mb-3">Diterbitkan: ${n.date}</p>
+                  <p class="text-blue-100">${n.content}</p>
+                `;
+                container.appendChild(article);
+              });
+            });
+          </script>
+        </div>
+
+        <div class="mt-10">
+          <a href="#" class="text-yellow-400 hover:underline font-semibold">Tampilkan Lebih Banyak</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 text-sm text-blue-100 bg-blue-950/80 backdrop-blur-sm">
+      © 2025 Crypto Students. All rights reserved Owner by: Ramdan Suwandi.
+    </footer>
+
+    <script>AOS.init();</script>
+  </body>
+</html>

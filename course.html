@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kursus | Crypto Students</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      .neon-text {
+        text-shadow: 0 0 10px #ffffff, 0 0 20px #ffcc88, 0 0 30px #ffcc88;
+      }
+    </style>
+  </head>
+  <body class="text-white">
+    <div class="stars"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-black/40 border-b border-white/10 shadow-md">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="text-3xl font-extrabold tracking-wide bg-gradient-to-r from-yellow-400 to-orange-500 text-transparent bg-clip-text drop-shadow-lg">
+          Crypto<span class="text-white"> Students</span>
+        </div>
+        <ul class="flex gap-6 text-sm font-medium">
+          <li><a href="index.html" class="nav-link">Beranda</a></li>
+          <li><a href="course.html" class="nav-link">Kursus</a></li>
+          <li><a href="news.html" class="nav-link">Berita</a></li>
+          <li><a href="service.html" class="nav-link">Layanan</a></li>
+          <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+          <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="w-full h-[600px] relative flex items-center justify-center">
+      <div class="relative z-20 text-center px-4">
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 neon-text fade-in">
+          Temukan Kursus Terbaik untuk Masa Depanmu
+        </h1>
+        <p class="text-xl md:text-2xl text-blue-100 fade-in max-w-2xl mx-auto" style="animation-delay: 0.8s">
+          Pelajari Blockchain, NFT, Smart Contract, dan teknologi WEB3 bersama para ahli industri.
+        </p>
+      </div>
+    </section>
+
+    <!-- Course Grid -->
+    <section class="py-24 px-6" data-aos="fade-up">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl font-bold text-center neon-text mb-16">Kursus Unggulan Kami</h2>
+        <div class="grid md:grid-cols-3 sm:grid-cols-2 gap-10">
+          <div class="bg-white/10 text-white p-6 rounded-xl backdrop-blur-md shadow-lg hover:scale-105 transition-all">
+            <img src="https://source.unsplash.com/300x200/?blockchain" class="rounded-lg mb-4" />
+            <h3 class="text-xl font-semibold mb-2">Dasar-dasar Crypto</h3>
+            <p class="text-sm text-blue-100">Pelajari konsep fundamental Blockchain dan Cryptocurrency.</p>
+          </div>
+          <div class="bg-white/10 text-white p-6 rounded-xl backdrop-blur-md shadow-lg hover:scale-105 transition-all">
+            <img src="https://source.unsplash.com/301x200/?smart-contract" class="rounded-lg mb-4" />
+            <h3 class="text-xl font-semibold mb-2">Smart Contract 101</h3>
+            <p class="text-sm text-blue-100">Mengenal Solidity dan membangun DApp sendiri.</p>
+          </div>
+          <div class="bg-white/10 text-white p-6 rounded-xl backdrop-blur-md shadow-lg hover:scale-105 transition-all">
+            <img src="https://source.unsplash.com/301x200/?smart-contract" class="rounded-lg mb-4" />
+            <h3 class="text-xl font-semibold mb-2">Belajar dari NOL</h3>
+            <p class="text-sm text-blue-100">Mulai pengetahuan anda semua dari NOL dari sini</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="text-center py-20 px-6 bg-white/10 backdrop-blur-md" data-aos="zoom-in-up">
+      <h2 class="text-4xl font-bold mb-4 neon-text">Yuk, Gabung Sekarang!</h2>
+      <p class="text-blue-100 mb-6">
+        Dapatkan akses ke mentor terbaik, portofolio nyata, dan komunitas Web3 nasional.
+      </p>
+      <a
+        href="contact.html"
+        class="inline-block bg-gradient-to-r from-yellow-400 to-orange-500 px-8 py-3 rounded-full font-semibold text-black hover:scale-105 transition-all shadow-md"
+      >
+        Hubungi Kami
+      </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 text-sm text-blue-100 bg-blue-950/80 backdrop-blur-sm">
+      © 2025 Crypto Students. All rights reserved Owner by: Ramdan Suwandi.
+    </footer>
+
+    <!-- AOS Init -->
+    <script>
+      AOS.init();
+    </script>
+  </body>
+</html>

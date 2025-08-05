@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beranda | Crypto Students</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js + OrbitControls + GLTFLoader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/loaders/GLTFLoader.min.js"></script>
+
+    <!-- AOS for Scroll Reveal -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: url("./img/animated_bg.gif") no-repeat center center fixed;
+        background-size: cover;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 0.5s;
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .neon-text {
+        text-shadow: 0 0 5px #000000, 0 0 10px #fff, 0 0 20px #fff;
+      }
+
+      .stars {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: transparent url("./img/stars.png") repeat top center;
+        animation: starScroll 100s linear infinite;
+        z-index: -1;
+      }
+
+      @keyframes starScroll {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: 0 -3000px;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="text-white">
+    <div class="stars"></div>
+
+    <!-- Modern Neon Navbar -->
+    <nav
+      class="fixed top-0 w-full z-50 backdrop-blur-md bg-black/40 border-b border-white/10 shadow-md"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <div
+          class="text-3xl font-extrabold tracking-wide bg-gradient-to-r from-yellow-400 to-orange-500 text-transparent bg-clip-text drop-shadow-lg"
+        >
+          Crypto<span class="text-white"> Students</span>
+        </div>
+        <ul class="flex gap-6 text-sm font-medium">
+          <li>
+            <a href="index.html" class="nav-link">Beranda</a>
+          </li>
+          <li>
+            <a href="course.html" class="nav-link">Kursus</a>
+          </li>
+          <li>
+            <a href="news.html" class="nav-link">Berita</a>
+          </li>
+          <li>
+            <a href="service.html" class="nav-link">Layanan</a>
+          </li>
+          <li>
+            <a href="about.html" class="nav-link">Tentang Kami</a>
+          </li>
+          <li>
+            <a href="contact.html" class="nav-link">Kontak</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <section
+      class="w-full h-[700px] relative overflow-hidden flex items-center justify-center"
+    >
+      <canvas id="bitcoinCanvas" class="absolute w-full h-full z-0"></canvas>
+      <div class="relative z-10 text-center px-4">
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 neon-text fade-in">
+          Selamat Datang di Crypto Students
+        </h1>
+        <p
+          class="text-xl md:text-2xl text-blue-100 fade-in max-w-2xl mx-auto"
+          style="animation-delay: 0.8s"
+        >
+          Pusat Edukasi & Pelatihan Karier di Industri WEB3 dan Crypto untuk
+          Gen-Z Indonesia
+        </p>
+      </div>
+    </section>
+
+    <!-- Scroll Reveal Section -->
+    <section
+      class="py-24 px-6 bg-blue-900/40 backdrop-blur-sm"
+      data-aos="fade-up"
+    >
+      <div class="max-w-5xl mx-auto text-center">
+        <h2 class="text-4xl font-bold mb-6 neon-text">Kenapa Memilih Kami?</h2>
+        <p class="text-blue-100 text-lg">
+          Kami adalah pelopor pendidikan crypto berbasis teknologi WEB3 di
+          Indonesia, berfokus pada Gen-Z yang ingin sukses di industri masa
+          depan.
+        </p>
+      </div>
+    </section>
+
+    <!-- Fitur Unggulan -->
+    <section class="py-24 px-6" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto text-center">
+        <h2 class="text-4xl font-bold neon-text mb-12">Fitur Unggulan</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div
+            class="bg-white/10 rounded-xl p-6 backdrop-blur-md shadow-lg hover:scale-105 transition-all"
+          >
+            <h3 class="text-xl font-semibold mb-4">Mentoring Karier</h3>
+            <p class="text-blue-100 text-sm">
+              Bimbingan langsung dengan praktisi Crypto & Web3 profesional.
+            </p>
+          </div>
+          <div
+            class="bg-white/10 rounded-xl p-6 backdrop-blur-md shadow-lg hover:scale-105 transition-all"
+          >
+            <h3 class="text-xl font-semibold mb-4">Portofolio Blockchain</h3>
+            <p class="text-blue-100 text-sm">
+              Bangun portofolio berbasis proyek nyata dan dapat sertifikasi NFT.
+            </p>
+          </div>
+          <div
+            class="bg-white/10 rounded-xl p-6 backdrop-blur-md shadow-lg hover:scale-105 transition-all"
+          >
+            <h3 class="text-xl font-semibold mb-4">Komunitas Gen-Z</h3>
+            <p class="text-blue-100 text-sm">
+              Networking aktif dengan pelajar dan profesional se-Indonesia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section
+      class="py-24 px-6 bg-blue-900/30 backdrop-blur-md"
+      data-aos="zoom-in-up"
+    >
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl font-bold neon-text mb-10">Apa Kata Mereka?</h2>
+        <div class="space-y-8">
+          <blockquote class="italic text-blue-100 text-lg">
+            "Belajar di Crypto Students bikin aku makin percaya diri melamar
+            kerja di startup blockchain!" <br /><span
+              class="text-sm text-white font-bold"
+              >– Alif, Mahasiswa UI</span
+            >
+          </blockquote>
+          <blockquote class="italic text-blue-100 text-lg">
+            "Mentoringnya keren banget, langsung diajarin bangun DApp beneran!"
+            <br /><span class="text-sm text-white font-bold"
+              >– Salsabila, SMK RPL</span
+            >
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner -->
+    <!-- Partner -->
+<section class="py-24 px-6" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto text-center">
+    <h2 class="text-4xl font-bold neon-text mb-10">Didukung Oleh</h2>
+    <div class="flex flex-wrap justify-center items-center gap-10">
+      <img
+        src="./img/ruangguru.jpg"
+        alt="Partner 1"
+        class="h-20 md:h-24 max-w-[180px] object-contain grayscale hover:grayscale-0 transition duration-300"
+      />
+      <img
+        src="./img/academycrypto.png"
+        alt="Partner 2"
+        class="h-20 md:h-65 max-w-[1000px] object-contain grayscale hover:grayscale-0 transition duration-300"
+      />
+      <img
+        src="./img/cryptowave.png"
+        alt="Partner 3"
+        class="h-20 md:h-64 max-w-[580px] object-contain grayscale hover:grayscale-0 transition duration-300"
+      />
+    </div>
+  </div>
+</section>
+
+
+    <!-- Three.js GLB Model Script -->
+    <script>
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        50,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        100
+      );
+      camera.position.z = 5;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("bitcoinCanvas"),
+        alpha: true,
+        antialias: true,
+      });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(window.devicePixelRatio);
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+      const directionalLight = new THREE.DirectionalLight(0xffcc00, 1.8);
+      directionalLight.position.set(5, 5, 5);
+      scene.add(ambientLight, directionalLight);
+
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 1;
+      controls.enableZoom = false;
+      controls.enablePan = false;
+
+      const loader = new THREE.GLTFLoader();
+      loader.load(
+        "./img/bitcoin.glb",
+        (gltf) => {
+          const model = gltf.scene;
+          model.scale.set(2.2, 2.2, 2.2);
+          scene.add(model);
+          animate();
+        },
+        undefined,
+        (err) => {
+          console.error("❌ Gagal memuat GLB:", err);
+        }
+      );
+
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    </script>
+
+    <script>
+      AOS.init();
+    </script>
+
+    <!-- Footer -->
+    <footer
+      class="text-center py-8 text-sm text-blue-100 bg-blue-950/80 backdrop-blur-sm"
+    >
+      © 2025 Crypto Students. All rights reserved Owner by: Ramdan Suwandi.
+    </footer>
+  </body>
+  <script src="script"></script>
+</html>
